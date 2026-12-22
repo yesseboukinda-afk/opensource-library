@@ -32,7 +32,7 @@ $totalTelechargements = function_exists('get_total_telechargements') ? get_total
 <head>
   <meta charset="UTF-8" />
   <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/index.css?v=5">
+  <link rel="stylesheet" href="css/index.css?v=6">
  
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Opensource-Library</title>
@@ -74,10 +74,12 @@ $totalTelechargements = function_exists('get_total_telechargements') ? get_total
 
 <main class="container">
     <div class="glass-title">
-        <h1>Publiez et consultez vos documents gratuitement.</h1>
-        <p>Professeurs, étudiants, chercheurs ou artistes : partagez votre savoir.</p>
+        <span class="home-eyebrow"><i class="fas fa-book-open"></i> Ressources documentaires INPTIC</span>
+        <h1>La bibliothèque numérique libre</h1>
+        <p>Publiez, explorez et consultez gratuitement des ouvrages, cours et documents numériques.</p>
         <div class="stats">
-            <i class="fas fa-download"></i> <span>Plus de <strong><?= $totalTelechargements ?></strong> documents partagés</span>
+            <i class="fas fa-download"></i>
+            <span><strong><?= number_format($totalTelechargements, 0, ',', ' ') ?></strong> téléchargements au total</span>
         </div>
     </div>
 
