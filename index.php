@@ -38,10 +38,12 @@ $totalTelechargements = function_exists('get_total_telechargements') ? get_total
   <title>Opensource-Library</title>
   <link rel="icon" type="image/svg+xml" href="/images/logo.png" sizes="80x80">
   <link rel="icon" href="images/logo.png?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/js/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link rel="stylesheet" href="css/lightbox.css">
   <link rel="stylesheet" href="css/progress.css">
 </head>
+<body>
+
 <!-- ====== BANNIÈRE AVEC LOGO + NAVIGATION ====== -->
 <header class="main-header">
     <div class="logo-container">
@@ -61,8 +63,6 @@ $totalTelechargements = function_exists('get_total_telechargements') ? get_total
         </div>
     </div>
 </header>
-
-<body>
 
 <?php if (isset($_SESSION['sandbox_alert'])): ?>
     <div class="alert alert-success container" style="margin-top: 80px; margin-bottom: -40px; position: relative; z-index: 10;">
