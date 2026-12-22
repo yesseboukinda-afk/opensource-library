@@ -248,7 +248,7 @@ $result = $stmt->get_result();
 <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/lightbox.css">
     <link rel="stylesheet" href="css/progress.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/js/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 </head>
 <body>
 <header class="main-header">

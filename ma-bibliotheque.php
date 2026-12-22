@@ -111,7 +111,7 @@ $displayName = trim(($user['prenom'] ?? '') . ' ' . ($user['nom'] ?? '')) ?: 'Ut
     <link rel="stylesheet" href="css/mybooks.css">
     <link rel="stylesheet" href="css/mybooks.css">
     <link rel="stylesheet" href="css/lightbox.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/js/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ── Page spécifique Ma Bibliothèque ── */
         .mb-hero {
