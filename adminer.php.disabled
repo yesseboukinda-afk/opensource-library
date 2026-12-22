@@ -1,0 +1,8 @@
+<?php
+/* Adminer has been disabled and moved out of the webroot for security.
+   If you need to use Adminer locally, restore it outside the public folder
+   or protect it via strict IP restrictions and a strong password.
+*/
+http_response_code(403);
+echo "Adminer disabled on this installation.";
+exit();

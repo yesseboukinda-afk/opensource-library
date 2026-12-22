@@ -1,0 +1,29 @@
+@import url('global.css');
+
+/* Auth pages centrent le contenu verticalement */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg) var(--px);
+  padding-top: var(--space-lg); /* pas de header fixe sur auth pages */
+}
+
+/* Icônes sociales dans footer auth */
+footer.auth-footer-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 14px var(--px);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  background: rgba(4,13,33,.85);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+}
+footer.auth-footer-bar a {
+  color: var(--muted);
+  font-size: 1.2rem;
+  transition: color .2s, transform .2s;
+}
+footer.auth-footer-bar a:hover { color:#fff; transform:scale(1.2); }

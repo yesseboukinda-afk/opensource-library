@@ -1,0 +1,42 @@
+@import url('global.css');
+
+/* ── notif.css — Notification slide-in (mobile warning etc) ─────── */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px) scale(0.92); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.notification-container {
+  position: fixed;
+  top: calc(var(--header-h) + 16px);
+  right: clamp(12px, 4vw, 30px);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: min(340px, calc(100vw - 24px));
+}
+
+.notification {
+  padding: 14px 20px;
+  background: rgba(4,13,33,.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  animation: slideInRight .5s cubic-bezier(.4,0,.2,1) forwards;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.notification i { font-size: 1.15rem; flex-shrink: 0; }
+.notification.success { border-left: 4px solid var(--green); }
+.notification.success i { color: var(--green); }
+.notification.error   { border-left: 4px solid var(--red);   }
+.notification.error i   { color: var(--red);   }
+.notification.info    { border-left: 4px solid var(--blue);  }
+.notification.info i    { color: var(--blue);  }

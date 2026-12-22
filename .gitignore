@@ -1,0 +1,10 @@
+# Ignore local config with secrets
+/includes/config.php
+
+# Ignore local FTP credentials
+/ftp.md
+
+# Ignore uploaded files and generated images
+/uploads/
+/images/
+/livres/

@@ -1,0 +1,139 @@
+@import url('global.css');
+
+/* ── admin.php — Panel d'administration ─────────────────────────── */
+
+/* Admin body — pas de header fixe (utilise position:relative) */
+.main-header { position: relative; height: auto; padding: var(--space-sm) var(--px); }
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px,100%), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-lg) auto;
+  max-width: 1200px;
+  padding: 0 var(--px);
+}
+.stat-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  text-align: center;
+  transition: transform .2s;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card i { font-size: 1.5rem; display: block; margin-bottom: 8px; }
+.stat-card .num { font-size: var(--text-2xl); font-weight: 800; }
+.stat-card .lbl { font-size: var(--text-xs); color: var(--muted); margin-top: 4px; }
+
+/* Login form */
+.blur-box {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: 900px;
+  margin: var(--space-md) auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  backdrop-filter: blur(20px);
+}
+.blur-box form {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px,100%), 1fr));
+  gap: var(--space-sm);
+}
+
+/* Admin table container */
+.table-container {
+  max-width: 1200px;
+  margin: 0 auto var(--space-lg);
+  padding: 0 var(--px);
+  overflow-x: auto;
+}
+
+/* Badge / logout button */
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(239,68,68,.1);
+  color: var(--red);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s;
+  cursor: pointer;
+  font-family: inherit;
+}
+.logout-btn:hover { background: var(--red); color: #fff; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(6,182,212,.15);
+  color: var(--cyan);
+  border-radius: 50px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: var(--text-xl);
+  max-width: 1200px;
+  margin: var(--space-lg) auto var(--space-sm);
+  padding: 0 var(--px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2 i { color: var(--cyan); }
+
+/* Error / success */
+.error   { color: var(--red);   background: rgba(239,68,68,.1);  padding:12px; border-radius:10px; max-width:1200px; margin:0 auto var(--space-sm); padding-left:var(--px); }
+.success { color: var(--green); background: rgba(16,185,129,.1); padding:12px; border-radius:10px; max-width:1200px; margin:0 auto var(--space-sm); padding-left:var(--px); }
+
+/* Input fields in admin forms */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="file"],
+select {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  transition: border-color .2s;
+}
+input:focus, select:focus { outline:none; border-color:var(--cyan); }
+
+button[type="submit"] {
+  width: auto;
+  padding: 10px 22px;
+  font-size: var(--text-sm);
+}
+
+/* Top books list */
+.top-books-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px var(--space-md);
+  border-bottom: 1px solid var(--border);
+}
+.top-books-item:last-child { border-bottom: none; }
+.top-rank { font-size: var(--text-xl); font-weight: 800; min-width: 28px; }
+.top-title { flex: 1; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-stat  { font-size: var(--text-xs); white-space: nowrap; }

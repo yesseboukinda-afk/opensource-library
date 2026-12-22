@@ -1,0 +1,56 @@
+# ─────────────────────────────
+# PROTECTION DE BASE
+# ─────────────────────────────
+Options -Indexes
+
+# ─────────────────────────────
+# REDIRECTION HTTPS (SAFE)
+# ─────────────────────────────
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Redirige vers HTTPS uniquement si nécessaire
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=302]
+</IfModule>
+
+# ─────────────────────────────
+# BLOQUER FICHIERS SENSIBLES
+# ─────────────────────────────
+<FilesMatch "^(config\.php|\.env|\.git|.*\.sql|.*\.log)$">
+Require all denied
+</FilesMatch>
+
+# ─────────────────────────────
+# HEADERS SIMPLES (SANS HSTS)
+# ─────────────────────────────
+<IfModule mod_headers.c>
+
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Cache fichiers statiques
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|webp|svg|ico)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+
+# Pas de cache PHP
+<FilesMatch "\.php$">
+Header set Cache-Control "no-store, no-cache, must-revalidate"
+Header set Pragma "no-cache"
+</FilesMatch>
+
+</IfModule>
+
+# ─────────────────────────────
+# COMPRESSION
+# ─────────────────────────────
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# ─────────────────────────────
+# STOP LISTING DOSSIERS
+# ─────────────────────────────
+Options -Indexes
